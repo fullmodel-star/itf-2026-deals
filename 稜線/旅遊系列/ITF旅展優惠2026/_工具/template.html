@@ -585,6 +585,14 @@ td.code{font-family:var(--f-num);font-weight:600;white-space:nowrap}
 .ended-banner .ti{flex:none;width:22px;height:22px;color:var(--ink);margin-top:2px}
 .ended-banner b{display:block;font-size:16px;line-height:1.45;color:var(--ink)}
 .ended-banner p{margin:2px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
+
+.sale-updates{margin-block:22px;padding:20px;min-width:0}
+.sale-updates h2{font-size:23px;margin:0 0 8px}
+.sale-update-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:14px}
+.sale-update-item{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:14px;text-align:left;cursor:pointer;min-width:0}
+.sale-update-item small,.sale-state-note{color:var(--muted);font-size:13px;line-height:1.55}
+.sale-state{display:block;font-family:var(--f-body, sans-serif);font-size:12px;font-weight:500;line-height:1.5;color:var(--muted);margin:5px 0;overflow-wrap:anywhere}
+.sale-state.live{color:var(--ink);font-weight:700}
 </style>
 
 <!-- TABLER_SPRITE_START Tabler Icons 3.49.0（MIT，授權見 vendor/tabler-icons/LICENSE.txt）；由 _工具/build_icon_sprite.py 產生，勿手改 -->
@@ -603,12 +611,12 @@ td.code{font-family:var(--f-num);font-weight:600;white-space:nowrap}
   </div>
 </div></header>
 
-<aside class="ended-banner" id="ended-banner" data-ver="v21" role="note" aria-label="活動已結束">
+<aside class="ended-banner" id="ended-banner" data-ver="v22" role="note" aria-label="活動已結束">
   <div class="wrap">
     <svg class="ti" aria-hidden="true"><use href="#ti-info-circle"/></svg>
     <div>
       <b>本屆旅展已結束（展期 2026/11/6–11/9）</b>
-      <p>以下優惠保留作為參考，旅展價格、限量名額與限時搶購都已不適用；已買的票券請依券面期限與商家公告使用。明年旅展開跑後再更新。</p>
+      <p>2026/11/20 更新：部分線上優惠仍在公告期間內，延長活動見下方清單；展場限定活動已結束。各筆標示販售狀態與查核依據，庫存及最終價格以商家為準。已購票券依券面期限使用。</p>
     </div>
   </div>
 </aside>
@@ -621,7 +629,7 @@ td.code{font-family:var(--f-num);font-weight:600;white-space:nowrap}
     <div class="cover-main">
       <div class="cover-kicker">ADMIT ONE・南港 1 館</div>
       <h1 class="cover-title" id="cover-title">本屆旅展回顧，<br><em>當時誰最划算</em></h1>
-      <p class="cover-lead">住宿、餐券、機票、跟團 2,605 筆，每人每晚、每天多少錢都幫你算好。</p>
+      <p class="cover-lead">住宿、餐券、機票、跟團與溫泉優惠，更新販售期限與查核狀態；歷史起價供比較。</p>
       <button type="button" class="cover-cta" data-go="picks">看當時優惠<svg class="ti" aria-hidden="true"><use href="#ti-arrow"/></svg></button>
       <div class="cover-art" aria-hidden="true"><img class="a-plane" src="vendor/fluent-3d/plane.png" alt="" width="128" height="128"><img class="a-ticket" src="vendor/fluent-3d/ticket.png" alt="" width="128" height="128"></div>
     </div>
@@ -632,6 +640,7 @@ td.code{font-family:var(--f-num);font-weight:600;white-space:nowrap}
     </div>
   </section>
 
+  <section class="panel sale-updates" id="sale-updates" aria-label="展後優惠更新"></section>
   <section class="entry" aria-label="四大分類">
     <div class="zone home-zone"><h3>國內</h3><div class="tiles">
       <button class="tile" data-go="lodging"><img src="vendor/fluent-3d/hotel.png" alt="" width="128" height="128"><span><span class="t">住宿券</span><span class="p">每人每晚 750 起</span><span class="c"><span data-n="lodging"></span></span></span></button>
@@ -899,6 +908,7 @@ const CFG = {
     filters:['銀行'], sorts:[]},
   booth:{table:true, filters:['樓層區','類別']}
 };
+['lodging','dining','hotspring','flight','tour','flash','card'].forEach(k => CFG[k].filters.push('販售狀態'));
 ['lodging','dining','hotspring','flight','tour'].forEach(k => { CFG[k].booth = '攤位號碼'; CFG[k].chips = true; });
 const GROUPS = [['', ['home','picks']], ['國內', ['lodging','dining','hotspring']], ['03–04 國外', ['flight','tour']], ['00 展場', ['flash','card','booth']], ['', ['saved']]];
 const ORDER = GROUPS.flatMap(g => g[1]);
@@ -918,6 +928,19 @@ const blank = v => !v || !String(v).trim() || /^(未公布|未標示|查無|—|
 const fmt = v => /^\s*[\d,]+(\.\d+)?\s*$/.test(v) ? Number(String(v).replace(/,/g, '')).toLocaleString('zh-TW') : String(v).trim();
 const isOld = (d, r) => { const y = d.headers.findIndex(x => x.startsWith('資料年')); return (y >= 0 && r[y].includes('2025')) || r.some(c => c.includes('2025參考')); };
 const rowSeq = (r, idx) => { const s = String(r && r[0] ? r[0] : '').trim(); return /^\d+$/.test(s) ? s : String(idx + 1); };
+
+// 販售狀態與票券使用效期分開；日期以台灣當日判斷。
+const saleToday = () => new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Taipei'}).format(new Date());
+function saleStatus(d, r){
+  const i = d.headers.indexOf('販售狀態'), e = d.headers.indexOf('販售截止日');
+  const status = i >= 0 ? r[i] : '';
+  return status === '公告期間內' && e >= 0 && r[e] && r[e] < saleToday() ? '已截止（官方公告）' : status;
+}
+function saleBadge(d, r){
+  const s = saleStatus(d, r); if(!s) return '';
+  const e = d.headers.indexOf('販售截止日'), end = e >= 0 ? r[e] : '';
+  return `<span class="sale-state${s === '公告期間內' ? ' live' : ''}">${esc(s)}${end ? ' · 截止 ' + esc(end) : ''}</span>`;
+}
 
 // Markdown 轉 HTML 渲染器（供 _先看這裡_總表.md 與 00~04 資料夾內 .md 分析文件使用）
 function inlineMd(s, folder){
@@ -1283,7 +1306,7 @@ function groupCard(k, g){
     const p = val(r, c.price), per = c.per ? val(r, c.per[0]) : '';
     const on = saved.has(rowKey(k, r)), old = isOld(d, r);
     return `<li${n >= FOLD ? ' hidden' : ''}><button type="button" class="more-btn grp-item" data-k="${k}" data-idx="${idx}" aria-haspopup="dialog">
-      <span class="gi-name">${on ? '<span class="gi-star" title="已收藏">★</span>' : ''}${old ? '<span class="tag y25">2025</span>' : ''}${esc(sub)}</span>
+      <span class="gi-name">${on ? '<span class="gi-star" title="已收藏">★</span>' : ''}${old ? '<span class="tag y25">2025</span>' : ''}${esc(sub)}${saleBadge(d, r)}</span>
       <span class="gi-price">${blank(p) ? '<span class="gi-na">未公布</span>' : 'NT$ ' + esc(fmt(p))}${!blank(per) ? `<small>${esc(c.per[1])} ${esc(fmt(per))}</small>` : ''}</span>
       <span class="gi-go" aria-hidden="true">›</span></button></li>`;
   }).join('');
@@ -1676,6 +1699,29 @@ document.querySelectorAll('[data-jump-tab]').forEach(b => {
 
 // 倒數計時與時程
 const today = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Taipei'}).format(new Date());
+
+(function renderSaleUpdates(){
+  const campaigns = new Map();
+  ['flight','lodging','dining','hotspring'].forEach(k => {
+    const d = D[k], mi = d.headers.indexOf('商家編號'), ei = d.headers.indexOf('販售截止日');
+    d.rows.forEach(r => {
+      if(saleStatus(d, r) !== '公告期間內') return;
+      const id = r[mi], group = `${k}|${id}`, m = MER[id];
+      if(!campaigns.has(group)) campaigns.set(group, {k, id, name:m ? m['商家名稱'] : r[1], end:r[ei], count:0});
+      campaigns.get(group).count++;
+    });
+  });
+  const list = [...campaigns.values()].sort((a,b) => a.end.localeCompare(b.end) || a.name.localeCompare(b.name, 'zh-Hant'));
+  document.getElementById('sale-updates').innerHTML = `<h2>展後仍在公告期間內的優惠</h2><p class="sale-state-note">2026/11/20 官方活動查核。以下為活動期限，未確認即時庫存、機位或登錄名額；點選查看方案。已超過截止日的活動會自動移出。其他分類可用「販售狀態」篩選，待確認方案仍保留原始資料。</p><div class="sale-update-list">${list.map(x => `<button type="button" class="sale-update-item" data-active-k="${x.k}" data-active-m="${esc(x.id)}"><b>${esc(x.name)}</b><span>${esc(D[x.k].name)} · 至 ${esc(x.end)}</span><small>${x.count} 個方案 · 查看優惠 ›</small></button>`).join('') || '<p>本次查核活動皆已超過公告截止日，請至商家官網查詢新檔期。</p>'}</div>`;
+  document.getElementById('sale-updates').addEventListener('click', e => {
+    const b = e.target.closest('[data-active-k]'); if(!b) return;
+    const k = b.dataset.activeK;
+    jumpMer(k, merTop(b.dataset.activeM));
+    state[k].f[D[k].headers.indexOf('販售狀態')] = '公告期間內';
+    go(k);
+  });
+})();
+
 (function(){
   const cd = document.getElementById('countdown'), day = s => Date.parse(s + 'T00:00:00Z') / 864e5;
   const left = day('2026-11-06') - day(today), into = day(today) - day('2026-11-06') + 1;
@@ -2158,7 +2204,7 @@ function renderSet(k){
         <div class="guide-col"><span class="guide-num">01</span><div><b>認明「含稅 vs 未稅」</b>廉航與部分新聞稿常報「0元起、未稅千元」，但加上機場稅與燃油附加費通常要加 2,000–3,500 元以上（長程線稅金 5,000–8,000 元）。本站卡片已清楚標註含稅/未稅！</div></div>
         <div class="guide-col"><span class="guide-num">02</span><div><b>託運行李額度差很大</b>日本航空經濟艙直接贈送「2件各23kg」（日本線誠意最高）、澳門航空享「32kg」；廉航（虎航、越捷、亞航）最低價僅含手提 7kg，加購來回託運約 1,500–2,500 元。</div></div>
         <div class="guide-col"><span class="guide-num">03</span><div><b>熱門連假多數排除</b>特惠機票多數排除跨年、農曆春節、寒暑假旺季與清明連假，購票請先點開「完整資料」確認出發期限與限制。</div></div>
-        <div class="guide-col"><span class="guide-num">04</span><div><b>折扣碼現折最有感</b>國泰航空（亞洲折 500 / 長程折 1,000）、星宇聯名卡碼、易遊網滿額券，結帳直接折抵，搶票前請先點擊「複製代碼」備用！</div></div>
+        <div class="guide-col"><span class="guide-num">04</span><div><b>折扣碼現折最有感</b>國泰航空（亞洲折 500 / 長程折 1,000）、星宇聯名卡碼、易遊網滿額券，結帳直接折抵，舊折扣碼請先確認有效期、名額與通路，再於結帳確認實際折抵。</div></div>
       </div>
     </div>`;
   } else if(k === 'tour'){
@@ -2171,15 +2217,15 @@ function renderSet(k){
         <div class="guide-col"><span class="guide-num">01</span><div><b>認明「含不含小費與稅簽」</b>跟團導遊領隊小費通常每日約 300–350 元台幣（5天團約 1,500–1,750 元），是否內含差很多！本站卡片特別標註是否已含。</div></div>
         <div class="guide-col"><span class="guide-num">02</span><div><b>留意「進購物站 (No Shopping)」</b>超便宜低價團常安排 2–3 個免稅店/人蔘/彩妝站，若不想把時間花在推銷，請認明「無自費、不進購物站」！</div></div>
         <div class="guide-col"><span class="guide-num">03</span><div><b>航班時間差很大</b>早去晚回實玩足足天數；晚去早回頭尾都在搭機，實際縮水 1–2 天，下單前請確認航班時段。</div></div>
-        <div class="guide-col"><span class="guide-num">04</span><div><b>展場下單現折加碼</b>雄獅（J1309）、可樂（J1816）、東南（J2409）、五福（J109）、山富（I1802）、燦星（J2701）現場下單常有「第二人折 3,000–10,000」或「早鳥送網卡/登機箱」，記得現場比價！</div></div>
+        <div class="guide-col"><span class="guide-num">04</span><div><b>展場下單現折加碼</b>雄獅（J1309）、可樂（J1816）、東南（J2409）、五福（J109）、山富（I1802）、燦星（J2701）現場下單常有「第二人折 3,000–10,000」或「早鳥送網卡/登機箱」，展場活動已結束，現行報價請向旅行社確認。</div></div>
       </div>
     </div>`;
   }
 
   const lead = k === 'hotspring'
-    ? '2026 ITF 台灣泡湯優惠，11/6 查核。價格以單次購買金額顯示，套券請看組合張數。點「完整資料」可查看優惠來源。'
+    ? '2026/11/20 整理販售狀態，官方查核日見各筆資料。價格以單次購買金額顯示，套券請看組合張數。點「完整資料」可查看優惠來源。'
     : '點擊「完整資料」可查看條列化加價規定、平假日限制、來源網址與證明截圖。';
-  let html = `<h2>${fCode ? fCode + ' ' : ''}${esc(d.name)}</h2><p class="lead">共 ${d.rows.length.toLocaleString()} 筆（編號 <code>#1</code>–<code>#${d.rows.length}</code>）。${lead}</p>
+  let html = `<h2>${fCode ? fCode + ' ' : ''}${esc(d.name)}</h2><p class="lead">2026/11/20 狀態整理；活動查核與即時庫存分開。共 ${d.rows.length.toLocaleString()} 筆（編號 <code>#1</code>–<code>#${d.rows.length}</code>）。${lead}</p>
     ${guideBanner}
     <div class="toolbar${matchMedia('(max-width:640px)').matches ? ' collapsed' : ''}" id="tb-${k}"><div class="searchrow">
       <div class="search-wrap">
@@ -2192,7 +2238,7 @@ function renderSet(k){
 
   let chipHtml = '';
   filt.forEach((i, n) => {
-    const vals = [...new Set(d.rows.map(r => r[i].trim()).filter(Boolean))];
+    const vals = [...new Set(d.rows.map(r => h[i] === '販售狀態' ? saleStatus(d, r) : r[i].trim()).filter(Boolean))];
     if(vals.length < 2 || vals.length > 80) return;
     vals.sort((a, b) => (num(a) - num(b)) || a.localeCompare(b, 'zh-Hant'));
     const label = h[i].replace(/[（(].*$/, '').replace('區域分類', '區域');
@@ -2306,7 +2352,7 @@ function renderSet(k){
     let rows = d.rows.map((r, idx) => ({r, idx})).filter(({r, idx}) => {
       if(st.m && merTop(merOf(k, r)) !== st.m) return false;
       if(q && !matchRowQuery(k, r, idx, r.join(' ').toLowerCase(), q)) return false;
-      if(!Object.entries(st.f).every(([i, v]) => !v || r[i].trim() === v)) return false;
+      if(!Object.entries(st.f).every(([i, v]) => !v || (h[i] === '販售狀態' ? saleStatus(d, r) : r[i].trim()) === v)) return false;
       if(st.hideOld && isOld(d, r)) return false;
 
       if(k === 'flight'){
@@ -2591,7 +2637,7 @@ function card(d, c, r, idx, open, k, pickReason){
     const full = open ? renderFull(d, h, r, idx) : '';
 
     return `<article class="deal deal-flight${old ? ' old' : ''}${on ? ' saved' : ''}"${reasonAttr}>
-      ${reasonHtml}
+      ${reasonHtml}${saleBadge(d, r)}
       <div class="top">
         <div class="flight-airline"><svg class="ti" aria-hidden="true"><use href="#ti-plane"/></svg> ${esc(airline)}</div>
         <button class="save-btn" data-k="${k}" data-idx="${idx}" aria-pressed="${on}" aria-label="收藏：${esc(airline)} ${esc(arr)}">${on ? '<svg class="ti ti-star-filled" aria-hidden="true"><use href="#ti-star-filled"/></svg> <span class="lbl">已收藏</span>' : '<svg class="ti" aria-hidden="true"><use href="#ti-star"/></svg> <span class="lbl">收藏</span>'}</button>
@@ -2661,7 +2707,7 @@ function card(d, c, r, idx, open, k, pickReason){
     const full = open ? renderFull(d, h, r, idx) : '';
 
     return `<article class="deal deal-dining${old ? ' old' : ''}${on ? ' saved' : ''}"${reasonAttr}>
-      ${reasonHtml}
+      ${reasonHtml}${saleBadge(d, r)}
       <div class="top">${tags.length ? `<div class="tags">${tags.join('')}</div>` : ''}<button class="save-btn" data-k="${k}" data-idx="${idx}" aria-pressed="${on}" aria-label="收藏：${esc(hotel)} ${esc(name)}">${on ? '<svg class="ti ti-star-filled" aria-hidden="true"><use href="#ti-star-filled"/></svg> <span class="lbl">已收藏</span>' : '<svg class="ti" aria-hidden="true"><use href="#ti-star"/></svg> <span class="lbl">收藏</span>'}</button></div>
       <div>
         ${(() => {
@@ -2730,7 +2776,7 @@ function card(d, c, r, idx, open, k, pickReason){
     const full = open ? renderFull(d, h, r, idx) : '';
 
     return `<article class="deal deal-tour${old ? ' old' : ''}${on ? ' saved' : ''}"${reasonAttr}>
-      ${reasonHtml}
+      ${reasonHtml}${saleBadge(d, r)}
       <div class="top">
         <div class="tour-agency-box">
           ${seqBadge}
@@ -2794,7 +2840,7 @@ function card(d, c, r, idx, open, k, pickReason){
   const full = open ? renderFull(d, h, r, idx) : '';
 
   return `<article class="deal${old ? ' old' : ''}${on ? ' saved' : ''}"${reasonAttr}>
-    ${reasonHtml}
+    ${reasonHtml}${saleBadge(d, r)}
     <div class="top">${tags.length ? `<div class="tags">${tags.join('')}</div>` : ''}<button class="save-btn" data-k="${k}" data-idx="${idx}" aria-pressed="${on}" aria-label="收藏：${esc(title)}">${on ? '<svg class="ti ti-star-filled" aria-hidden="true"><use href="#ti-star-filled"/></svg> <span class="lbl">已收藏</span>' : '<svg class="ti" aria-hidden="true"><use href="#ti-star"/></svg> <span class="lbl">收藏</span>'}</button></div>
     <div>
       ${(() => {
