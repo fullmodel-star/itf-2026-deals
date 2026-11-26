@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ridgeline-travel-itf-2026-v22';
+const CACHE_NAME = 'ridgeline-travel-itf-2026-v23'; // 2026-11-26：手機主畫面 icon 字放大
 const PRECACHE_URLS = [
   './',
   './index.html',

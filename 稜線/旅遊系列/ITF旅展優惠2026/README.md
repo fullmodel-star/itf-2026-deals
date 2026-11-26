@@ -6,6 +6,12 @@
 
 **網址：** https://itf-2026-deals.pages.dev/ （2026-11-01 起放在 Cloudflare Pages，專案名稱 `itf-2026-deals`；舊的 GitHub Pages 網址會自動轉過來）
 
+## 2026-11-26 · 手機主畫面 icon 字放大（App 無顯示版號；sw v22→v23；已部署 `b1dc8fd0`）
+
+- 老闆反映手機主畫面 icon 字太小；全系列手機版 icon 重排（地域山形型＝RIDGELINE 置底＋短線分隔、山與字放大；工具型＝主圖與功能字比例重排、字放大；墨跡安全半徑 0.28→0.305，仍在 Android 官方安全區 0.306 內）。
+- 只改手機版 icon-maskable（`icons/icon-maskable-192.png`、`icons/icon-maskable-512.png`），桌面／網站版不動；原檔備份在 `App專案\05_品牌資源\03_App圖示_正式檔\_backup_maskable全系列字放大前_20261126\`。
+- 部署前同一指令重查線上（production＝810654d5，白名單 179 檔與本機比對只差兩張 maskable）才傳；品牌檢核（--slug itf-deals）0 FAIL／0 WARN；部署後 179 檔逐位元相同，變的只有兩張 maskable 與 sw.js。
+
 ## 2026-11-20 展後優惠狀態更新（sw v22）
 
 - 恢復展後活動更新；原11/13封存紀錄為歷史紀錄，本節取代「明年再更新」狀態。
