@@ -6,6 +6,12 @@
 
 **網址：** https://itf-2026-deals.pages.dev/ （2026-11-01 起放在 Cloudflare Pages，專案名稱 `itf-2026-deals`；舊的 GitHub Pages 網址會自動轉過來）
 
+## 2026-11-28 · 安裝圖示換成 v5 光影署名版（老闆 2026-11-28 核准；sw v23→v24；已部署 `b8de3791`）
+
+- 正式檔來源 `App專案\05_品牌資源\03_App圖示_正式檔\02_安裝icon_其他家族\itf-deals\`；換了 `icons/` 下 apple-touch-icon（改用 `itf-deals-apple-touch.png`）、favicon-32、icon-16／48／192／512、icon-maskable-192／512，以及根目錄 favicon-32.png。
+- 分享卡 `og.png` 用 `og_app_card.py itf-deals` 重產；`_工具/build.py` 的 og:image `?v=2→3` 並重建 index.html（只差這兩處）。
+- 部署前同一指令重查線上 production＝b1dc8fd0（＝git HEAD 5d04884）才傳；品牌檢核 0 FAIL／0 WARN；部署後白名單 179 檔逐位元與部署包相同。
+
 ## 2026-11-26 · 手機主畫面 icon 字放大（App 無顯示版號；sw v22→v23；已部署 `b1dc8fd0`）
 
 - 老闆反映手機主畫面 icon 字太小；全系列手機版 icon 重排（地域山形型＝RIDGELINE 置底＋短線分隔、山與字放大；工具型＝主圖與功能字比例重排、字放大；墨跡安全半徑 0.28→0.305，仍在 Android 官方安全區 0.306 內）。
