@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ridgeline-travel-itf-2026-v24'; // 2026-11-28：安裝圖示換成 v5 光影署名版
+const CACHE_NAME = 'ridgeline-travel-itf-2026-v25'; // 2026-12-02：分享卡換放大版母版
 const PRECACHE_URLS = [
   './',
   './index.html',

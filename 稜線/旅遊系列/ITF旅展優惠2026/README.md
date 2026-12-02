@@ -6,6 +6,11 @@
 
 **網址：** https://itf-2026-deals.pages.dev/ （2026-11-01 起放在 Cloudflare Pages，專案名稱 `itf-2026-deals`；舊的 GitHub Pages 網址會自動轉過來）
 
+## 2026-12-02 · 分享卡換放大版母版（sw v24→v25）
+
+- 2026-12-02 分享卡換放大版母版（?v=20261202）：`og.png` 由主工作階段用新版 og_app_card.py 重產；`_工具/build.py` 的 og:image／twitter:image `?v=3`→`?v=20261202` 並重建 index.html（與線上只差這兩處）。
+- 部署前同一指令重查線上 production＝b8de3791（＝git HEAD 270d98e），白名單 179 檔對線上只差 index.html（og 兩處）、og.png、sw.js。
+
 ## 2026-11-28 · 安裝圖示換成 v5 光影署名版（老闆 2026-11-28 核准；sw v23→v24；已部署 `b8de3791`）
 
 - 正式檔來源 `App專案\05_品牌資源\03_App圖示_正式檔\02_安裝icon_其他家族\itf-deals\`；換了 `icons/` 下 apple-touch-icon（改用 `itf-deals-apple-touch.png`）、favicon-32、icon-16／48／192／512、icon-maskable-192／512，以及根目錄 favicon-32.png。
