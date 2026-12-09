@@ -586,11 +586,6 @@ td.code{font-family:var(--f-num);font-weight:600;white-space:nowrap}
 .ended-banner b{display:block;font-size:16px;line-height:1.45;color:var(--ink)}
 .ended-banner p{margin:2px 0 0;font-size:14px;line-height:1.6;color:var(--muted)}
 
-.sale-updates{margin-block:22px;padding:20px;min-width:0}
-.sale-updates h2{font-size:23px;margin:0 0 8px}
-.sale-update-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:14px}
-.sale-update-item{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:14px;text-align:left;cursor:pointer;min-width:0}
-.sale-update-item small,.sale-state-note{color:var(--muted);font-size:13px;line-height:1.55}
 .sale-state{display:block;font-family:var(--f-body, sans-serif);font-size:12px;font-weight:500;line-height:1.5;color:var(--muted);margin:5px 0;overflow-wrap:anywhere}
 .sale-state.live{color:var(--ink);font-weight:700}
 </style>
@@ -611,12 +606,12 @@ td.code{font-family:var(--f-num);font-weight:600;white-space:nowrap}
   </div>
 </div></header>
 
-<aside class="ended-banner" id="ended-banner" data-ver="v22" role="note" aria-label="活動已結束">
+<aside class="ended-banner" id="ended-banner" data-ver="v26" role="note" aria-label="活動已結束">
   <div class="wrap">
     <svg class="ti" aria-hidden="true"><use href="#ti-info-circle"/></svg>
     <div>
       <b>本屆旅展已結束（展期 2026/11/6–11/9）</b>
-      <p>2026/11/20 更新：部分線上優惠仍在公告期間內，延長活動見下方清單；展場限定活動已結束。各筆標示販售狀態與查核依據，庫存及最終價格以商家為準。已購票券依券面期限使用。</p>
+      <p>展後延長的線上優惠也已在 2026/11/30 前全部截止。各筆保留當時價格、販售狀態與查核依據供參考，已購票券依券面期限使用。</p>
     </div>
   </div>
 </aside>
@@ -640,7 +635,6 @@ td.code{font-family:var(--f-num);font-weight:600;white-space:nowrap}
     </div>
   </section>
 
-  <section class="panel sale-updates" id="sale-updates" aria-label="展後優惠更新"></section>
   <section class="entry" aria-label="四大分類">
     <div class="zone home-zone"><h3>國內</h3><div class="tiles">
       <button class="tile" data-go="lodging"><img src="vendor/fluent-3d/hotel.png" alt="" width="128" height="128"><span><span class="t">住宿券</span><span class="p">每人每晚 750 起</span><span class="c"><span data-n="lodging"></span></span></span></button>
@@ -1699,28 +1693,6 @@ document.querySelectorAll('[data-jump-tab]').forEach(b => {
 
 // 倒數計時與時程
 const today = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Taipei'}).format(new Date());
-
-(function renderSaleUpdates(){
-  const campaigns = new Map();
-  ['flight','lodging','dining','hotspring'].forEach(k => {
-    const d = D[k], mi = d.headers.indexOf('商家編號'), ei = d.headers.indexOf('販售截止日');
-    d.rows.forEach(r => {
-      if(saleStatus(d, r) !== '公告期間內') return;
-      const id = r[mi], group = `${k}|${id}`, m = MER[id];
-      if(!campaigns.has(group)) campaigns.set(group, {k, id, name:m ? m['商家名稱'] : r[1], end:r[ei], count:0});
-      campaigns.get(group).count++;
-    });
-  });
-  const list = [...campaigns.values()].sort((a,b) => a.end.localeCompare(b.end) || a.name.localeCompare(b.name, 'zh-Hant'));
-  document.getElementById('sale-updates').innerHTML = `<h2>展後仍在公告期間內的優惠</h2><p class="sale-state-note">2026/11/20 官方活動查核。以下為活動期限，未確認即時庫存、機位或登錄名額；點選查看方案。已超過截止日的活動會自動移出。其他分類可用「販售狀態」篩選，待確認方案仍保留原始資料。</p><div class="sale-update-list">${list.map(x => `<button type="button" class="sale-update-item" data-active-k="${x.k}" data-active-m="${esc(x.id)}"><b>${esc(x.name)}</b><span>${esc(D[x.k].name)} · 至 ${esc(x.end)}</span><small>${x.count} 個方案 · 查看優惠 ›</small></button>`).join('') || '<p>本次查核活動皆已超過公告截止日，請至商家官網查詢新檔期。</p>'}</div>`;
-  document.getElementById('sale-updates').addEventListener('click', e => {
-    const b = e.target.closest('[data-active-k]'); if(!b) return;
-    const k = b.dataset.activeK;
-    jumpMer(k, merTop(b.dataset.activeM));
-    state[k].f[D[k].headers.indexOf('販售狀態')] = '公告期間內';
-    go(k);
-  });
-})();
 
 (function(){
   const cd = document.getElementById('countdown'), day = s => Date.parse(s + 'T00:00:00Z') / 864e5;

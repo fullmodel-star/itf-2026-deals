@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ridgeline-travel-itf-2026-v25'; // 2026-12-02：分享卡換放大版母版
+const CACHE_NAME = 'ridgeline-travel-itf-2026-v26'; // 2026-12-10：移除首頁「展後仍在公告期間內」區塊（延長活動已全數截止）
 const PRECACHE_URLS = [
   './',
   './index.html',
