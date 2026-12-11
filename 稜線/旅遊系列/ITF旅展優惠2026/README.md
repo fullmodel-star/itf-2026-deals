@@ -6,6 +6,12 @@
 
 **網址：** https://itf-2026-deals.pages.dev/ （2026-11-01 起放在 Cloudflare Pages，專案名稱 `itf-2026-deals`；舊的 GitHub Pages 網址會自動轉過來）
 
+## 2026-12-11 · 安裝圖示換 GPT 插畫光影版＋分享卡（老闆 2026-12-11 核准；sw v28→v29；og ?v=20261211b；已部署 Pages `27703bdc`）
+
+- 為什麼：品牌規範 v6 第六節「GPT 插畫版 icon 通則」。主圖＝行李吊牌＋星；平塗家族底色加上亮下暗光線與頂部柔光（沿用 11-28 光影署名版參數）、主體柔和陰影；底部 RIDGELINE＋分隔線。
+- 換了：安裝 icon 各尺寸、apple-touch、maskable、favicon（頂層 SVG 改為內嵌圖片）、分享卡（母版重產，只換 icon）、og:image／twitter:image 的 ?v。正式檔＝`05_品牌資源/03_App圖示_正式檔/02_安裝icon_其他家族/<slug>/`，產生器 `99_生成腳本與字型/other/GPT插畫_旅遊_20261211/produce_v2.py`，舊版備份在同層 `_backup_光線陰影版前_20261211/`（更早的 v5 版在 `_backup_GPT插畫換版前_20261211/`）。
+- 部署：同一指令重查線上，部署包對線上只差這次改的檔（只差換行符號的檔改用線上原檔，線上位元組不變）；部署後逐檔比對 0 不一致；品牌檢核 0 FAIL。App 功能沒動。
+
 ## 2026-12-11 · 分享卡換成新 icon 版（og ?v=20261202→20261211；sw v27→v28；已部署 Pages `4be827d3`）
 
 - 分享卡母版 `13_App分享卡_OG/og_app_card.py` 重產（只換 icon，版面不動），og:image／twitter:image 的 ?v 升 20261211，LINE／Facebook 才會換新圖。
