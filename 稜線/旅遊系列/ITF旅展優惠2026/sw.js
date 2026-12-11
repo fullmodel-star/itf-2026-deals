@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ridgeline-travel-itf-2026-v26'; // 2026-12-10：移除首頁「展後仍在公告期間內」區塊（延長活動已全數截止）
+const CACHE_NAME = 'ridgeline-travel-itf-2026-v27'; // 2026-12-11：安裝圖示換 GPT 插畫簡單版
 const PRECACHE_URLS = [
   './',
   './index.html',
