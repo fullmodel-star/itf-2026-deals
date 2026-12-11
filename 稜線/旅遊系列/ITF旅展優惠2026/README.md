@@ -6,6 +6,11 @@
 
 **網址：** https://itf-2026-deals.pages.dev/ （2026-11-01 起放在 Cloudflare Pages，專案名稱 `itf-2026-deals`；舊的 GitHub Pages 網址會自動轉過來）
 
+## 2026-12-11 · 分享卡換成新 icon 版（og ?v=20261202→20261211；sw v27→v28；已部署 Pages `4be827d3`）
+
+- 分享卡母版 `13_App分享卡_OG/og_app_card.py` 重產（只換 icon，版面不動），og:image／twitter:image 的 ?v 升 20261211，LINE／Facebook 才會換新圖。
+- 部署：同一指令重查線上，只差 index.html、og 圖、sw.js 三檔；部署後逐檔比對 0 不一致。
+
 ## 2026-12-11 · 安裝圖示換成 GPT 插畫簡單版（老闆 2026-12-11 核准；sw v26→v27；已部署 `7e741865`）
 
 - 品牌規範 v6 第六節「GPT 插畫版 icon 通則」：米白行李吊牌（側面深米色）、暗金星、磚紅繩，海藍 `#3F6C85` 平塗底，RIDGELINE＋分隔線。
