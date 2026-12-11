@@ -6,6 +6,11 @@
 
 **網址：** https://itf-2026-deals.pages.dev/ （2026-11-01 起放在 Cloudflare Pages，專案名稱 `itf-2026-deals`；舊的 GitHub Pages 網址會自動轉過來）
 
+## 2026-12-11 · 根目錄 favicon-32.png 換成新版（抽查發現漏換）（sw ridgeline-travel-itf-2026-v29→ridgeline-travel-itf-2026-v30；已部署 Pages `a781cba9`）
+
+- 改了：首頁引用的 `favicon-32.png`（根目錄）還是舊票券圖，改成跟 `icons/favicon-32.png`＝正式檔 `itf-deals-32.png` 同一張（md5 aedf745f）。
+- 部署：同一指令重查線上 Production＝`27703bdc` 未變才傳；部署包對線上只差這次改的檔（只差換行的檔改用線上位元組）；部署後正式網址 179 檔逐檔一致；品牌檢核 0 FAIL。
+
 ## 2026-12-11 · 安裝圖示換 GPT 插畫光影版＋分享卡（老闆 2026-12-11 核准；sw v28→v29；og ?v=20261211b；已部署 Pages `27703bdc`）
 
 - 為什麼：品牌規範 v6 第六節「GPT 插畫版 icon 通則」。主圖＝行李吊牌＋星；平塗家族底色加上亮下暗光線與頂部柔光（沿用 11-28 光影署名版參數）、主體柔和陰影；底部 RIDGELINE＋分隔線。

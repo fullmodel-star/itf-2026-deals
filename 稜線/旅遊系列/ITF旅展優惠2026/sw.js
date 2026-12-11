@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ridgeline-travel-itf-2026-v29'; // 2026-12-11：安裝圖示換 GPT 插畫光影版＋分享卡
+const CACHE_NAME = 'ridgeline-travel-itf-2026-v30'; // 2026-12-11：根目錄 favicon-32.png 換成新版（抽查發現漏換）。上一版： 2026-12-11：安裝圖示換 GPT 插畫光影版＋分享卡
 const PRECACHE_URLS = [
   './',
   './index.html',
